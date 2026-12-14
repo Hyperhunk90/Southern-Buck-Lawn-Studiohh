@@ -169,7 +169,7 @@ export default function ContactPage() {
                 </Link>
                 <Link
                   href="/quote"
-                  className="flex items-center justify-center gap-2 rounded-xl bg-safety-orange px-4 py-3 font-anton text-base uppercase tracking-wider text-midnight-moss shadow-md hover:scale-[1.02] sm:col-span-2"
+                  className="flex items-center justify-center gap-2 rounded-xl bg-safety-orange px-4 py-3 font-btn text-base uppercase tracking-wider text-midnight-moss shadow-md hover:scale-[1.02] sm:col-span-2"
                 >
                   Request a Free Quote <ArrowRight className="h-4 w-4" />
                 </Link>

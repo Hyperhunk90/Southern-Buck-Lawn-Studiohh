@@ -10,12 +10,6 @@ export const metadata: Metadata = {
   title: { absolute: 'Project Gallery — Real Job Photos | Southern Buck Lawn' },
   description:
     'Real job photos from Southern Buck Lawn: Denham Springs mulch beds, Walker lawn stripes, Sherwood Oaks commercial trim, and Baton Rouge cleanup. No stock photos.',
-  keywords: [
-    'lawn care gallery Walker LA',
-    'mulch installation photos',
-    'landscape lighting photos',
-    'Southern Buck Lawn work gallery',
-  ],
   alternates: { canonical: '/gallery' },
   openGraph: {
     type: 'website',
@@ -66,7 +60,7 @@ export default function GalleryPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(imageGallerySchema) }}
       />
 
-      <header className="relative border-b-8 border-primary bg-midnight-moss pb-16 pt-12 text-white">
+      <header className="relative bg-midnight-moss pb-16 pt-12 text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-6">
             <Breadcrumbs trail={[{ name: 'Project Gallery', href: '/gallery' }]} />
@@ -85,7 +79,7 @@ export default function GalleryPage() {
             </h1>
 
             <p className="mb-8 font-barlow text-lg text-white/80 leading-relaxed sm:text-xl">
-              Real jobs. Captions match the files: a Denham Springs mulch before-and-after (same house, two walls), Walker lawn stripes, Sherwood Oaks commercial trim, and Baton Rouge cleanup work shown as job location — not home turf. Filter by service type below.
+              Real jobs, captioned for what is in the frame: Walker and Watson weekly stripes, Walker and Denham Springs bed installs with before-and-afters, and commercial contracts in Livingston Parish. Off-route jobs in Clinton, Loranger, Port Allen, and Baton Rouge are labeled as job locations, not home turf. Filter by service type below.
             </p>
 
             <div className="grid grid-cols-2 gap-3 sm:flex sm:items-center sm:gap-6 font-barlow text-sm font-semibold text-white/90">

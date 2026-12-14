@@ -1,5 +1,6 @@
 import { Project } from '@/lib/types';
 import { KENNEDI_PROJECTS } from '@/data/kennedi-projects';
+import { SBL_FEATURED_PROJECTS, SBL_MORE_PROJECTS } from '@/data/sbl-2026-projects';
 
 export const GALLERY_CATEGORIES = [
   { id: 'all', label: 'All Projects' },
@@ -394,6 +395,7 @@ export const PROJECTS: Project[] = [
     details: ['Path lights at dusk'],
     serviceSlug: 'landscape-design',
   },
+  ...SBL_MORE_PROJECTS,
 ];
 
 export function getProjectsByService(serviceType?: string) {

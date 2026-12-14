@@ -1,4 +1,3 @@
-'use client';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -7,21 +6,26 @@ import {
 import { AREA_NAV } from '@/data/site';
 import { REVIEWS } from '@/data/reviews';
 import { gallery, faqs, buckPoints } from '@/data/homepage';
-import dynamic from 'next/dynamic';
-const ServiceAreaMap = dynamic(() => import('@/components/ServiceAreaMap'));
-const ReviewBadgeBar = dynamic(() => import('@/components/ReviewBadgeBar'));
+import ServiceAreaMap from '@/components/ServiceAreaMap';
+import ReviewBadgeBar from '@/components/ReviewBadgeBar';
+import BuckWatermark from '@/components/BuckWatermark';
+
+/** Job-photo strip: 1-col / sm:2 inside max-w-7xl + padding. */
+const GALLERY_CARD_SIZES =
+  '(max-width: 639px) calc(100vw - 2rem), (max-width: 1279px) calc(50vw - 1.75rem), 608px';
 
 export default function HomeMidRest() {
   return (
     <>
-    <section id="work" className="bg-cream py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="work" className="relative overflow-hidden bg-cream py-20">
+      <BuckWatermark side="right" />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 text-center">
           <p className="font-caveat text-3xl font-bold text-safety-orange-deep">Job photos</p>
           <h2 className="font-anton text-4xl uppercase tracking-wide text-midnight-moss sm:text-5xl">Work From the Route</h2>
           <div className="mx-auto mt-4 h-1 w-24 rounded bg-safety-orange" />
           <p className="mx-auto mt-4 max-w-2xl font-archivo text-lg text-bark">
-            Residential Magnum stripes, an azalea black-mulch after, commercial grounds with the trailer, and Walker stripes. Captions match the files. No stock. Owner headshot in the about section.
+            Two Walker flower bed installs, before and after. Bare, patchy beds turned into clean edges and fresh mulch. Captions match the files. No stock.
           </p>
         </div>
         <div className="grid gap-6 sm:grid-cols-2">
@@ -32,7 +36,7 @@ export default function HomeMidRest() {
                 alt={g.alt}
                 width={g.w}
                 height={g.h}
-                sizes="(max-width: 640px) 92vw, 46vw"
+                sizes={GALLERY_CARD_SIZES}
                 quality={60}
                 className="h-72 w-full rounded-xl"
                 style={{ objectFit: 'cover' }}
@@ -48,8 +52,9 @@ export default function HomeMidRest() {
       </div>
     </section>
 
-    <section id="about" className="bg-primary py-20">
-      <div className="mx-auto flex max-w-7xl flex-col items-center gap-12 px-4 sm:px-6 lg:flex-row lg:px-8">
+    <section id="about" className="relative overflow-hidden bg-primary py-20">
+      <BuckWatermark side="right" />
+      <div className="relative mx-auto flex max-w-7xl flex-col items-center gap-12 px-4 sm:px-6 lg:flex-row lg:px-8">
         <div className="flex-none">
           <div className="overflow-hidden rounded-3xl bg-forest-dark shadow-2xl">
             <Image
@@ -57,6 +62,8 @@ export default function HomeMidRest() {
               alt="Headshot of Michael Dantone, owner of Southern Buck Lawn, in a company polo."
               width={300}
               height={300}
+              sizes="(max-width: 639px) 240px, 288px"
+              quality={60}
               className="h-60 w-60 object-cover object-top sm:h-72 sm:w-72"
             />
           </div>
@@ -92,14 +99,14 @@ export default function HomeMidRest() {
           <h2 className="font-anton text-4xl uppercase tracking-wide text-midnight-moss sm:text-5xl">Proudly Serving Walker, Denham Springs, and Watson</h2>
           <div className="h-1 w-24 rounded bg-safety-orange" />
           <p className="font-archivo text-lg text-bark">
-            Those three towns are the weekly route. Pick yours to see how I handle the soil and the grass where you live. If you are a little off the corridor, ask &mdash; I will confirm whether your location fits before promising.
+            Those three towns are the weekly route. Pick yours to see how I handle the soil and the grass where you live &mdash; for example, <Link href="/service-areas/denham-springs" className="font-bold text-midnight-moss underline decoration-safety-orange underline-offset-2 hover:text-safety-orange-deep">lawn care services in Denham Springs</Link> on the heavy 70726 clay. If you are a little off the corridor, ask &mdash; I will confirm whether your location fits before promising.
           </p>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {AREA_NAV.map((a) => (
               <Link
                 key={a.href}
                 href={a.href}
-                className="flex items-center justify-between rounded-xl border border-cream-line bg-cream px-5 py-4 font-anton text-lg uppercase text-midnight-moss shadow-sm transition-all hover:border-safety-orange hover:text-safety-orange-deep"
+                className="flex items-center justify-between rounded-xl border border-cream-line bg-cream px-5 py-4 font-btn text-lg uppercase text-midnight-moss shadow-sm transition-all hover:border-safety-orange hover:text-safety-orange-deep"
               >
                 {a.label} <ArrowRight className="h-5 w-5 text-safety-orange" />
               </Link>

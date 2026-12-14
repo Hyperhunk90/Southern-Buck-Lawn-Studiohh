@@ -1,4 +1,3 @@
-'use client';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -66,7 +65,7 @@ export default function HomeMid() {
           ))}
         </div>
         <div className="mt-10 text-center">
-          <Link href="/quote" className="inline-flex items-center gap-2 rounded-xl bg-safety-orange px-8 py-4 font-anton text-lg uppercase tracking-wider text-midnight-moss shadow-xl transition-all hover:scale-105">
+          <Link href="/quote" className="inline-flex items-center gap-2 rounded-xl bg-safety-orange px-8 py-4 font-btn text-lg uppercase tracking-wider text-midnight-moss shadow-xl transition-all hover:scale-105">
             Submit a Service Request <ArrowRight className="h-5 w-5" />
           </Link>
         </div>
@@ -75,12 +74,12 @@ export default function HomeMid() {
 
     <section className="relative overflow-hidden bg-deep-forest">
       <Image
-        src="/images/azalea-bed-after-black-mulch.webp"
-        alt="Fresh black-mulch bed with red azaleas and clean black edging along a light stucco house."
+        src="/images/port-allen-la-commercial-entrance-bed.webp"
+        alt="Commercial entrance bed in Port Allen, LA with crape myrtles, lush green groundcover, and fresh red mulch inside a curbed island."
         fill
         sizes="100vw"
         quality={60}
-        style={{ objectFit: 'cover', objectPosition: '50% 56%' }}
+        style={{ objectFit: 'cover', objectPosition: '50% 50%' }}
       />
       <div className="absolute inset-0 bg-gradient-to-r from-deep-forest/95 via-deep-forest/65 to-deep-forest/5" />
       <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">

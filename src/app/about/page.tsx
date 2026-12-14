@@ -95,7 +95,7 @@ export default function AboutPage() {
               <Link
                 key={a.href}
                 href={a.href}
-                className="flex items-center justify-between rounded-xl border border-primary/10 bg-white px-5 py-4 font-anton text-lg uppercase text-midnight-moss shadow-sm hover:border-safety-orange"
+                className="flex items-center justify-between rounded-xl border border-primary/10 bg-white px-5 py-4 font-btn text-lg uppercase text-midnight-moss shadow-sm hover:border-safety-orange"
               >
                 {a.label} <ArrowRight className="h-5 w-5 text-safety-orange" />
               </Link>
@@ -107,7 +107,7 @@ export default function AboutPage() {
               <Link
                 key={s.href}
                 href={s.href}
-                className="flex items-center justify-between rounded-xl border border-primary/10 bg-white px-5 py-4 font-anton text-base uppercase text-midnight-moss shadow-sm hover:border-safety-orange"
+                className="flex items-center justify-between rounded-xl border border-primary/10 bg-white px-5 py-4 font-btn text-base uppercase text-midnight-moss shadow-sm hover:border-safety-orange"
               >
                 {s.label} <ArrowRight className="h-5 w-5 text-safety-orange" />
               </Link>
@@ -125,10 +125,10 @@ export default function AboutPage() {
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <Link href="/quote" className="rounded-lg bg-midnight-moss px-7 py-4 font-anton uppercase tracking-wider text-white shadow-lg">
+            <Link href="/quote" className="rounded-lg bg-midnight-moss px-7 py-4 font-btn uppercase tracking-wider text-white shadow-lg">
               Get a Free Quote
             </Link>
-            <a href={SITE.phoneHref} className="flex items-center justify-center gap-2 rounded-lg border-2 border-midnight-moss px-7 py-4 font-anton uppercase tracking-wider text-midnight-moss">
+            <a href={SITE.phoneHref} className="flex items-center justify-center gap-2 rounded-lg border-2 border-midnight-moss px-7 py-4 font-btn uppercase tracking-wider text-midnight-moss">
               <PhoneCall className="h-5 w-5" /> {SITE.phone}
             </a>
           </div>

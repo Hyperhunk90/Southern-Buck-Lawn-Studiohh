@@ -1,37 +1,48 @@
 @import "tailwindcss";
 
 @theme {
-  /* Brand palette — Southern Buck Lawn landing-page design
-     (cream canvas + hunter green + safety orange). */
-  --color-primary: #23491a;        /* hunter green (Meet-the-Buck panel, accents) */
-  --color-deep-forest: #16280f;    /* dark hero green */
-  --color-forest-dark: #0f1f0a;    /* darkest green */
-  --color-safety-orange: #e2701f;  /* primary CTA orange */
-  /* Darkened orange for text on light backgrounds — #e2701f only hits ~2.9:1 there; this passes WCAG AA (>=4.5:1) on surface/mist-green/white. */
-  --color-safety-orange-deep: #b0500f;
-  --color-orange-hot: #f2913e;     /* lighter orange accent */
-  --color-midnight-moss: #16280f;  /* darkest green — dark sections + body text */
-  --color-mist-green: #fbf8ef;     /* warm cream section background */
-  --color-surface: #ffffff;        /* white section background */
-  --color-sage: #f4b070;           /* peach script/accent on dark greens */
+  /* Brand palette — Southern Buck Lawn "Loam, Cypress & Blaze" redesign
+     (cotton-cream canvas + cypress green + a rare BLAZE signature accent).
+     Token names are preserved from the prior palette so every existing
+     utility (bg-deep-forest, text-safety-orange, ...) reskins in place. */
+  --color-primary: #2f5136;        /* pine green (panels, accents) */
+  --color-deep-forest: #1d3524;    /* deep pine (dark bands) */
+  --color-forest-dark: #14251a;    /* darkest pine */
+  /* Rust/blaze signature color. Dark loam text on it must stay >= 4.5:1. */
+  --color-safety-orange: #e8672a;
+  /* Deepened rust for text/links/CTAs on light — passes WCAG AA (>=4.5:1)
+     on paper/cream/white. */
+  --color-safety-orange-deep: #b23c12;
+  --color-orange-hot: #e8763a;     /* lighter blaze accent */
+  --color-midnight-moss: #2a2013;  /* LOAM near-black — dark bands + body text */
+  --color-mist-green: #f4ead6;     /* kraft-cream section background */
+  --color-surface: #fbf4e4;        /* warm paper section background */
+  --color-sage: #e7c79b;           /* warm straw script/accent on dark */
 
-  /* Extra design tokens */
-  --color-canvas: #e7e5df;         /* warm outer canvas */
-  --color-cream: #fbf8ef;          /* card / soft section cream */
-  --color-cream-line: #ebe3cf;     /* cream hairline border */
-  --color-bark: #5a5f52;           /* warm body-copy gray */
-  --color-leaf-tile: #e8f0e0;      /* light-green icon tile */
+  /* Rustic almanac extras */
+  --color-canvas: #e6d7ba;         /* kraft outer canvas */
+  --color-cream: #f4ead6;          /* paper / soft section cream */
+  --color-cream-line: #d8c39c;     /* kraft hairline border */
+  --color-bark: #6b5844;           /* warm body-copy brown */
+  --color-leaf-tile: #e3e7cf;      /* light moss icon tile */
+  --color-kraft: #c9ac7d;          /* kraft brown (frames, tape) */
+  --color-kraft-dark: #a8875a;     /* deep kraft (twig/stick tones) */
+  --color-barn: #8f3a1e;           /* barn-red deep accent */
 
   /* Fonts wired from next/font (see layout.tsx) with safe fallbacks.
-     --font-barlow is kept as a legacy alias pointing at Archivo so existing
-     `font-barlow` utilities across the site pick up the new body face. */
-  --font-anton: var(--font-anton-src), "Anton", sans-serif;
-  --font-archivo: var(--font-archivo-src), "Archivo", system-ui, sans-serif;
-  --font-barlow: var(--font-archivo-src), "Archivo", system-ui, sans-serif;
+     Display = Amatic SC, Accent(Southern) = Rye, Body = Cabin, Script = Caveat.
+     The --font-anton / --font-archivo / --font-barlow theme keys are retained
+     so existing `font-anton` (headings) and `font-archivo`/`font-barlow` (body)
+     utilities switch to the new faces with no per-component edits. */
+  --font-anton: var(--font-anton-src), "Amatic SC", Georgia, serif;
+  --font-archivo: var(--font-archivo-src), "Cabin", system-ui, sans-serif;
+  --font-barlow: var(--font-archivo-src), "Cabin", system-ui, sans-serif;
+  --font-btn: var(--font-anton-btn-src), "Anton", "Arial Narrow", sans-serif;
+  --font-rye: var(--font-rye-src), "Rye", Georgia, serif;
   --font-caveat: var(--font-caveat-src), "Caveat", "Comic Sans MS", cursive;
 
-  --radius-lg: 0.5rem;
-  --radius-xl: 0.75rem;
+  --radius-lg: 0.6rem;
+  --radius-xl: 0.9rem;
 }
 
 @layer base {
@@ -40,17 +51,96 @@
   }
   body {
     background-color: var(--color-cream);
+    /* Subtle paper-fiber texture across the whole site (self-contained SVG). */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.42  0 0 0 0 0.34  0 0 0 0 0.22  0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
     color: var(--color-midnight-moss);
     font-family: var(--font-archivo);
     font-size: 1.0625rem;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
+  /* Amatic SC is tall/hand-drawn — needs full weight and tighter leading. */
   h1, h2, h3, h4 {
     font-family: var(--font-anton);
-    font-weight: 400;
-    letter-spacing: 0.01em;
+    font-weight: 700;
+    letter-spacing: 0.005em;
+    line-height: 1.02;
   }
+}
+
+/* ── Redesign helpers: earthy "creative outdoor portal" ──────────────── */
+
+/* Editorial drop cap for lead paragraphs. */
+.dropcap::first-letter {
+  float: left;
+  font-family: var(--font-anton);
+  font-weight: 700;
+  font-size: 3.4em;
+  line-height: 0.72;
+  padding: 0.06em 0.1em 0 0;
+  color: var(--color-safety-orange-deep);
+}
+
+/* Subtle organic grain overlay for immersive dark bands (self-contained SVG,
+   no extra asset). Sits above photo/color, below content. */
+.grain-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.10;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain-overlay { display: none; }
+}
+
+/* ── Rustic almanac / field-guide kit ────────────────────────────────── */
+
+/* Kraft-paper matte around a framed real photo (taped-print look). */
+.photo-matte {
+  background: var(--color-surface);
+  padding: 0.6rem 0.6rem 0.85rem;
+  border: 1px solid var(--color-cream-line);
+  border-radius: 4px;
+  box-shadow: 0 10px 26px -8px rgba(42, 32, 19, 0.45), 0 2px 6px rgba(42, 32, 19, 0.18);
+}
+
+/* A strip of masking tape pinning a card/photo to the page. */
+.tape {
+  position: absolute;
+  width: 5.5rem;
+  height: 1.6rem;
+  background: color-mix(in srgb, var(--color-kraft) 78%, transparent);
+  border-left: 1px dashed rgba(42, 32, 19, 0.18);
+  border-right: 1px dashed rgba(42, 32, 19, 0.18);
+  box-shadow: 0 1px 3px rgba(42, 32, 19, 0.2);
+}
+
+/* Hand-drawn dashed frame for note/index cards. */
+.stitch-border {
+  border: 2px dashed var(--color-kraft-dark);
+  border-radius: 8px;
+}
+
+/* Kraft texture panel for dark "field-guide" bands. */
+.kraft-band {
+  position: relative;
+  background-color: var(--color-deep-forest);
+}
+.kraft-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.14;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kraft-band::before { display: none; }
 }
 
 /* Skip link — visually hidden until focused (keyboard / assistive tech). */

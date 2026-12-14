@@ -92,10 +92,10 @@ export default function ServicesIndex() {
         <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-5 px-4 text-center sm:px-6 lg:flex-row lg:text-left lg:px-8">
           <h2 className="font-anton text-3xl uppercase text-midnight-moss">Not Sure What You Need? Just Ask.</h2>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <Link href="/quote" className="rounded-lg bg-midnight-moss px-7 py-4 font-anton uppercase tracking-wider text-white shadow-lg transition-transform hover:scale-105">
+            <Link href="/quote" className="rounded-lg bg-midnight-moss px-7 py-4 font-btn uppercase tracking-wider text-white shadow-lg transition-transform hover:scale-105">
               Get a Free Quote
             </Link>
-            <a href={SITE.phoneHref} className="flex items-center justify-center gap-2 rounded-lg border-2 border-midnight-moss px-7 py-4 font-anton uppercase tracking-wider text-midnight-moss">
+            <a href={SITE.phoneHref} className="flex items-center justify-center gap-2 rounded-lg border-2 border-midnight-moss px-7 py-4 font-btn uppercase tracking-wider text-midnight-moss">
               <PhoneCall className="h-5 w-5" /> {SITE.phone}
             </a>
           </div>

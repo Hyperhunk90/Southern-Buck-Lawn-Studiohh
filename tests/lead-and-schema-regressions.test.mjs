@@ -47,10 +47,23 @@ test('the review request uses the verified GBP review link and neutral language'
   assert.doesNotMatch(badges, /discount|incentive|five-star|5-star/i);
 });
 
-test('website assistant does not promise out-of-route Baton Rouge or Gonzales coverage', () => {
+test('website assistant keeps Walker home turf and treats Baton Rouge as selective only', () => {
   const chat = read('src/app/api/chat/route.ts');
   assert.match(chat, /Walker, Denham Springs, and Watson/);
-  assert.match(chat, /Baton Rouge and Gonzales are not home markets/);
+  assert.match(chat, /Baton Rouge jobs are accepted selectively/);
+  assert.match(chat, /Gonzales is not a home market/);
+  assert.doesNotMatch(chat, /Baton Rouge and Gonzales are not home markets/);
+});
+
+test('SITE.serviceAreas City list is Walker / Denham Springs / Watson only (BR page OK, not City areaServed)', () => {
+  const site = read('src/data/site.ts');
+  assert.match(site, /serviceAreas:\s*\[\s*'Walker'\s*,\s*'Denham Springs'\s*,\s*'Watson'\s*\]/);
+  assert.doesNotMatch(site, /serviceAreas:[^\]]*Baton Rouge/);
+  assert.doesNotMatch(site, /serviceAreas:[^\]]*Gonzales/);
+  // Selective BR page + nav stay; same pattern as Livingston Parish (page without City serviceAreas).
+  assert.match(site, /href: '\/service-areas\/baton-rouge'/);
+  assert.match(read('src/data/locations.ts'), /slug: 'baton-rouge'/);
+  assert.match(read('src/data/locations.ts'), /slug: 'livingston-parish'/);
 });
 
 test('gallery proof stays honest and sends service intent without a placeholder address', () => {
@@ -113,4 +126,15 @@ test('prebuild never replaces a valid tracked WebP with an incomplete base64 pay
   assert.match(decoder, /buffer\.readUInt32LE\(4\) \+ 8 === buffer\.length/);
   assert.match(decoder, /kept valid tracked image/);
   assert.match(decoder, /Incomplete WebP source/);
+});
+
+test('www legacy URLs 301 straight to the final non-www page (no chain)', async () => {
+  const { default: cfg } = await import('../next.config.mjs');
+  const rules = await cfg.redirects();
+  const www = rules.find((r) => r.source === '/denham-springs-landscaping' && r.has);
+  assert.equal(www.destination, 'https://southernbucklawn.com/service-areas/denham-springs');
+  const sources = new Set(rules.filter((r) => !r.has).map((r) => r.source));
+  for (const r of rules) {
+    if (!r.has) assert.ok(!sources.has(r.destination), `redirect chain: ${r.source} -> ${r.destination}`);
+  }
 });

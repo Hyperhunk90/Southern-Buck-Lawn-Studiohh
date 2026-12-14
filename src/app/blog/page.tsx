@@ -95,7 +95,7 @@ export default function BlogIndex() {
       <section className="bg-safety-orange py-14">
         <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-5 px-4 text-center sm:px-6 lg:flex-row lg:text-left lg:px-8">
           <h2 className="font-anton text-3xl uppercase text-midnight-moss">Rather Skip the Yard Work?</h2>
-          <Link href="/quote" className="whitespace-nowrap rounded-lg bg-midnight-moss px-8 py-4 font-anton text-lg uppercase tracking-wider text-white shadow-xl transition-transform hover:scale-105">
+          <Link href="/quote" className="whitespace-nowrap rounded-lg bg-midnight-moss px-8 py-4 font-btn text-lg uppercase tracking-wider text-white shadow-xl transition-transform hover:scale-105">
             Get a Free Quote
           </Link>
         </div>
