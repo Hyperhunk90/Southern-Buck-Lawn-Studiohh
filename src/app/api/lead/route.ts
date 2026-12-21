@@ -1,5 +1,7 @@
+import { createHash } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
+import { isSalesPitch } from './screen';
 
 export const runtime = 'nodejs';
 
@@ -51,6 +53,11 @@ async function readLimitedJson(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
+    // All four forms post to their own origin. Allow browsers that omit Fetch Metadata.
+    if (req.headers.get('sec-fetch-site') === 'cross-site') {
+      return NextResponse.json({ error: 'Please submit directly from southernbucklawn.com.' }, { status: 403 });
+    }
+
     const contentLength = Number(req.headers.get('content-length') || 0);
     if (contentLength > MAX_BODY_BYTES) {
       return NextResponse.json({ error: 'Request is too large.' }, { status: 413 });
@@ -102,6 +109,14 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Message is required.' }, { status: 400 });
     }
 
+    // Keep attribution out of screening. The forms retain the draft on errors,
+    // and only report a conversion after the mail provider accepts the request.
+    if ([message, name, companyName, address, service, lotSize, frequency].some(isSalesPitch)) {
+      return NextResponse.json({
+        error: 'Your message hasn’t been sent. Please describe the work you need or your question without promotional offers, then try again.',
+      }, { status: 422 });
+    }
+
     const apiKey = process.env.RESEND_API_KEY;
     const to = process.env.LEAD_TO_EMAIL;
     const from = process.env.LEAD_FROM_EMAIL;
@@ -128,8 +143,7 @@ export async function POST(req: NextRequest) {
       ['Referrer', referrer],
     ].filter(([, value]) => value);
 
-    const resend = new Resend(apiKey);
-    const { error } = await resend.emails.send({
+    const emailPayload = {
       from,
       to,
       replyTo: email || undefined,
@@ -141,6 +155,15 @@ export async function POST(req: NextRequest) {
           ${rows.map(([label, value]) => `<tr><td style="padding:7px 12px;font-weight:bold;background:#f5f2e9;border:1px solid #e5dfd0;vertical-align:top;">${escapeHtml(label)}</td><td style="padding:7px 12px;border:1px solid #e5dfd0;white-space:pre-wrap;">${escapeHtml(value)}</td></tr>`).join('')}
         </table>
       `,
+    };
+
+    // Collapse identical retries in the same ten-minute window. Changing any
+    // detail (such as a second property address) creates a different delivery.
+    const windowId = Math.floor(Date.now() / 600_000);
+    const digest = createHash('sha256').update(JSON.stringify(emailPayload)).digest('hex');
+    const resend = new Resend(apiKey);
+    const { error } = await resend.emails.send(emailPayload, {
+      idempotencyKey: `lead/${windowId}/${digest}`,
     });
 
     if (error) {
